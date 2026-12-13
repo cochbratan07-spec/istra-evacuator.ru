@@ -974,13 +974,12 @@
     </div>
   </nav>
 
-   <script>
+     <script>
     (function () {
       var km = document.getElementById('km'), range = document.getElementById('kmRange');
       var fmt = function (n) { return n.toLocaleString('ru-RU') + ' ₽'; };
       var currentMsg = '';
 
-      // Создаём всплывающее уведомление поверх экрана
       var toast = document.createElement('div');
       toast.style.cssText = 'position:fixed;top:56px;left:50%;transform:translate(-50%,-20px);background:rgba(15,23,42,0.96);color:#fff;border:2px solid #ffb703;padding:12px 18px;border-radius:14px;font-weight:800;font-size:0.92rem;box-shadow:0 12px 30px rgba(0,0,0,0.65);z-index:99999;opacity:0;pointer-events:none;transition:all 0.25s ease;text-align:center;max-width:90vw;width:max-content;';
       document.body.appendChild(toast);
@@ -997,7 +996,7 @@
         }, 3000);
       }
 
-      function copyText(text) {
+      function copyAndGo(text, url) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(function () {});
         } else {
@@ -1009,6 +1008,9 @@
           document.body.removeChild(ta);
         }
         showToast('✅ Текст заявки скопирован — вставьте его в чат MAX');
+        setTimeout(function () {
+          window.open(url, '_blank', 'noopener');
+        }, 800);
       }
 
       function calc(src) {
@@ -1037,21 +1039,24 @@
 
       var calcBtn = document.getElementById('calcWa');
       if (calcBtn) {
-        calcBtn.addEventListener('click', function () {
-          copyText(currentMsg);
+        calcBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          copyAndGo(currentMsg, calcBtn.href);
         });
       }
 
       document.querySelectorAll('.type-item').forEach(function (item) {
-        item.addEventListener('click', function () {
+        item.addEventListener('click', function (e) {
+          e.preventDefault();
           var text = item.textContent.replace('→', '').trim().replace(/^[^\p{L}]+/u, '').trim();
-          copyText('Здравствуйте! Нужен эвакуатор (' + text + ').');
+          copyAndGo('Здравствуйте! Нужен эвакуатор (' + text + ').', item.href);
         });
       });
 
       calc();
     })();
-   </script>
+     </script>
+  
   
   
   
