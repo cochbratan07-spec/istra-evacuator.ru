@@ -974,7 +974,7 @@
     </div>
   </nav>
 
-  <script>
+    <script>
     (function () {
       var km = document.getElementById('km'), range = document.getElementById('kmRange');
       var fmt = function (n) { return n.toLocaleString('ru-RU') + ' ₽'; };
@@ -1021,6 +1021,9 @@
       if (calcBtn) {
         calcBtn.addEventListener('click', function () {
           copyText(currentMsg);
+          var orig = calcBtn.innerHTML;
+          calcBtn.textContent = '✅ Скопировано! Вставьте в чат MAX';
+          setTimeout(function () { calcBtn.innerHTML = orig; }, 2500);
         });
       }
 
@@ -1028,12 +1031,16 @@
         item.addEventListener('click', function () {
           var text = item.textContent.replace('→', '').trim().replace(/^[^\p{L}]+/u, '').trim();
           copyText('Здравствуйте! Нужен эвакуатор (' + text + ').');
+          var orig = item.innerHTML;
+          item.innerHTML = '<span class="emoji">✅</span>Скопировано — вставьте в чат';
+          setTimeout(function () { item.innerHTML = orig; }, 2500);
         });
       });
 
       calc();
     })();
-  </script>
+    </script>
+  
   
 
 </body>
