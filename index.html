@@ -542,6 +542,27 @@
       color: #e2e8f0;
     }
 
+         .gallery-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track img {
+      flex: 0 0 82%;
+      max-width: 340px;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid var(--card-border);
+      scroll-snap-align: start;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    
+
     /* ===== Финальный призыв ===== */
     .final-cta {
       margin: 38px 0 10px;
@@ -926,6 +947,15 @@
     </div>
 
     <!-- Как мы работаем -->
+        <h2 class="section-title">Примеры наших работ</h2>
+    <p class="section-sub">Реальные выезды по Истре, району и Новой Риге</p>
+    <div class="gallery-track">
+      <img src="work1.jpg" alt="Эвакуация BMW X5 в Истре" loading="lazy">
+      <img src="work2.jpg" alt="Перевозка кроссовера на эвакуаторе" loading="lazy">
+      <img src="work3.jpg" alt="Зимняя эвакуация авто" loading="lazy">
+      <img src="work4.jpg" alt="Ночная перевозка квадроцикла" loading="lazy">
+    </div>
+    
     <h2 class="section-title">Как это работает</h2>
     <p class="section-sub">Всего три шага до помощи на дороге</p>
     <div class="steps">
