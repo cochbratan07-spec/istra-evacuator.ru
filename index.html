@@ -978,6 +978,21 @@
     (function () {
       var km = document.getElementById('km'), range = document.getElementById('kmRange');
       var fmt = function (n) { return n.toLocaleString('ru-RU') + ' ₽'; };
+      var currentMsg = '';
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      }
+
       function calc(src) {
         var v = Math.max(0, Math.min(1000, Math.round(+(src ? src.value : km.value) || 0)));
         if (src !== km) km.value = v;
@@ -989,9 +1004,11 @@
         document.getElementById('rKm').textContent = v;
         document.getElementById('rKmSum').textContent = fmt(sum);
         document.getElementById('rTotal').textContent = fmt(total);
-       document.getElementById('calcWa').href = 'https://max.ru/u/f9LHodD0cOKzsRmDX0-yI7JOpntez2wbY8sgvvs1CrTxcq2ereKXZBLacOM?text=' + encodeURIComponent('Здравствуйте! Нужен эвакуатор. ' + car.dataset.name + ', ' + v + ' км. Расчёт на сайте: ' + fmt(total)); 
-          'Здравствуйте! Нужен эвакуатор. ' + car.dataset.name + ', ' + v + ' км. Расчёт на сайте: ' + fmt(total));
+
+        currentMsg = 'Здравствуйте! Нужен эвакуатор. ' + car.dataset.name + ', ' + v + ' км. Расчёт на сайте: ' + fmt(total);
+        document.getElementById('calcWa').href = 'https://max.ru/u/f9LHodD0cOKzsRmDX0-yI7JOpntez2wbY8sgvvs1CrTxcq2ereKXZBLacOM?text=' + encodeURIComponent(currentMsg);
       }
+
       km.addEventListener('input', function () { calc(km); });
       km.addEventListener('blur', function () { calc(); });
       range.addEventListener('input', function () { calc(range); });
@@ -999,9 +1016,25 @@
       document.querySelectorAll('.km-step').forEach(function (b) {
         b.addEventListener('click', function () { km.value = Math.max(0, (+km.value || 0) + +b.dataset.d); calc(); });
       });
+
+      var calcBtn = document.getElementById('calcWa');
+      if (calcBtn) {
+        calcBtn.addEventListener('click', function () {
+          copyText(currentMsg);
+        });
+      }
+
+      document.querySelectorAll('.type-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          var text = item.textContent.replace('→', '').trim().replace(/^[^\p{L}]+/u, '').trim();
+          copyText('Здравствуйте! Нужен эвакуатор (' + text + ').');
+        });
+      });
+
       calc();
     })();
   </script>
+  
 
 </body>
 </html>
